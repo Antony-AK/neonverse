@@ -1,4 +1,4 @@
-import {Html} from '@react-three/drei';import {useMemo,useRef} from 'react';import {useFrame} from '@react-three/fiber';import * as THREE from 'three';import {progress} from '../camera/Rig';
+import {useMemo,useRef} from 'react';import {useFrame} from '@react-three/fiber';import * as THREE from 'three';import {progress} from '../camera/Rig';
 const ramp=(x,a,b)=>THREE.MathUtils.smoothstep(x,a,b),n=k=>[...Array(k).keys()]
 const Box=({s,c='#2a1f55',glow,...p})=><mesh {...p}><boxGeometry args={s}/>{glow?<meshBasicMaterial color={c} toneMapped={false}/>:<meshStandardMaterial color={c} metalness={.8} roughness={.3}/>}</mesh>
 const Cyl=({a,c='#3a3470',glow,...p})=><mesh {...p}><cylinderGeometry args={a}/>{glow?<meshBasicMaterial color={c} toneMapped={false} side={2}/>:<meshStandardMaterial color={c} metalness={.85} roughness={.3} side={2}/>}</mesh>
@@ -33,9 +33,10 @@ function Forge({still}){const r=useRef(),N=7000
   r.current.geometry.attributes.position.needsUpdate=true})
  return <points ref={r} position={[0,320,-4150]} frustumCulled={false}><bufferGeometry><bufferAttribute attach="attributes-position" args={[pos,3]}/></bufferGeometry><pointsMaterial color={[.6,1.6,2.6]} size={1.3} toneMapped={false}/></points>}
 function Stop({at,p:P,title,text,still,children}){const spin=useRef(),tag=useRef()
- useFrame((_,d)=>{if(!still)spin.current.rotation.y+=d*.5;if(tag.current)tag.current.style.opacity=ramp(progress.v*9,P-.16,P-.04)*(1-ramp(progress.v*9,P+.16,P+.26))})
+ const label=useMemo(()=>{const c=document.createElement('canvas');c.width=640;c.height=200;const g=c.getContext('2d');g.fillStyle='rgba(8,6,18,.85)';g.fillRect(0,0,640,200);g.strokeStyle='#00e5ff';g.lineWidth=4;g.strokeRect(2,2,636,196);g.fillStyle='#fff';g.textAlign='center';g.font='bold 44px sans-serif';g.fillText(title,320,74);g.font='28px sans-serif';g.fillText(text,320,140,600);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t},[title,text])
+ useFrame((_,d)=>{if(!still)spin.current.rotation.y+=d*.5;if(tag.current)tag.current.material.opacity=ramp(progress.v*9,P-.16,P-.04)*(1-ramp(progress.v*9,P+.16,P+.26))})
  return <group position={at}><Cyl a={[1,2.5,at[1]+20,8]} position-y={-(at[1]+20)/2-11}/><group ref={spin}>{children}</group>
-  <Html position={[0,P<1.5?12.5:-13,0]} center zIndexRange={[5,0]} style={{pointerEvents:'none'}}><div ref={tag} style={{opacity:0,width:220,textAlign:'center',padding:10,background:'#080612d9',border:'1px solid #00e5ff',color:'#fff'}}><b>{title}</b><br/>{text}</div></Html></group>}
+  <sprite ref={tag} position={[0,P<1.5?13:-13,0]} scale={[20,6.25,1]} renderOrder={5}><spriteMaterial map={label} transparent depthTest={false} fog={false} toneMapped={false}/></sprite></group>}
 const Stops=({still})=><><Stop at={[-10,45,-280]} p={1.36} still={still} title="The signal globe" text="Interactive 3D websites and web experiences.">
   <mesh><icosahedronGeometry args={[7,2]}/><meshBasicMaterial color="#00e5ff" wireframe toneMapped={false}/></mesh><mesh><sphereGeometry args={[4,32,20]}/><meshStandardMaterial color="#4214a8" metalness={.9} roughness={.2}/></mesh>
   {[0,1,2].map(i=><mesh key={i} rotation={[i*1.05,i*.7,0]}><torusGeometry args={[9.5+i,.18,8,64]}/><meshBasicMaterial color="#ff20c8" toneMapped={false}/></mesh>)}</Stop>
