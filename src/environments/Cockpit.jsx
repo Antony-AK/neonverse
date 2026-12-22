@@ -5,14 +5,14 @@ function screenTex(){const c=document.createElement('canvas');c.width=256;c.heig
  g.beginPath();for(let x=0;x<256;x++)g.lineTo(x,64+Math.sin(x*.08)*20*Math.sin(x*.01));g.stroke();g.strokeRect(150,10,96,40);g.font='11px monospace';g.fillText('NAV // NEONVERSE',150,80);g.fillText('ENG 1 2 3 4  OK',150,100);return new THREE.CanvasTexture(c)}
 const B=(s,p,m,r=[0,0,0],k)=><mesh key={k} position={p} rotation={r} material={m}><boxGeometry args={s}/></mesh>
 export default function Cockpit({still}){const root=useRef()
- const m=useMemo(()=>{const b=o=>new THREE.MeshBasicMaterial({toneMapped:false,...o});return{dark:b({side:THREE.BackSide}),hid:new THREE.MeshBasicMaterial({visible:false}),seat:b({}),panel:b({}),cy:b({}),am:b({}),scr:b({map:screenTex()}),shut:b({color:'#000',transparent:true})}},[])
+ const m=useMemo(()=>{const b=o=>new THREE.MeshBasicMaterial({toneMapped:false,...o});return{dark:b({side:THREE.BackSide}),hid:new THREE.MeshBasicMaterial({visible:false}),seat:b({}),panel:b({}),cy:b({}),am:b({}),scr:b({map:screenTex()}),shut:b({color:'#07050f',transparent:true})}},[])
  const hex=[[-1.9,.4],[-1.2,1.6],[1.2,1.6],[1.9,.4],[1.2,-.8],[-1.2,-.8]].map(p=>new THREE.Vector2(...p))
  const wall=useMemo(()=>{const s=new THREE.Shape([[-5,-1.8],[5,-1.8],[5,2.6],[-5,2.6]].map(p=>new THREE.Vector2(...p)));s.holes.push(new THREE.Path(hex));return new THREE.ShapeGeometry(s)},[])
  const wall2=useMemo(()=>new THREE.ShapeGeometry(new THREE.Shape(hex)),[])
  useFrame(({camera,clock})=>{const p=progress.v*9,on=p>4.9&&p<7.95;root.current.visible=on;if(!on)return
   root.current.position.copy(camera.position);root.current.quaternion.copy(camera.quaternion)
-  const pw=ramp(p,5.3,5.9),q=pw*(pw<1&&!still?1-Math.random()*.5*(1-pw):1)  // lights stutter on, then hold
-  m.cy.color.setRGB(0,1.5*q,2.2*q);m.am.color.setRGB(2*q,.9*q,.2*q);m.scr.color.setScalar(1.2*q)
+  const pw=ramp(p,5.15,5.7),x=pw*(pw<1&&!still?1-Math.random()*.5*(1-pw):1),q=Math.max(.14,x)  // faint emergency light, then stutter on
+  m.cy.color.setRGB(0,1.5*q,2.2*q);m.am.color.setRGB(2*Math.max(.45,q),.9*Math.max(.45,q),.2*q);m.scr.color.setScalar(1.2*q)
   m.dark.color.setRGB(.004*q,.006*q,.012*q);m.seat.color.setRGB(.015*q,.025*q,.05*q);m.panel.color.setRGB(.01*q,.02*q,.04*q)
   m.shut.opacity=1-ramp(p,5.85,6.25)})
  return <group ref={root} visible={false}>
