@@ -8,7 +8,7 @@ export default function Cockpit({still}){const outer=useRef(),root=useRef(),holo
  const wall=useMemo(()=>{const v=a=>a.map(p=>new THREE.Vector2(...p)),s=new THREE.Shape(v([[-6,-2.6],[6,-2.6],[6,3],[-6,3]]));s.holes.push(new THREE.Path(v(HEX.slice(0,6))));return new THREE.ExtrudeGeometry(s,{depth:.3,bevelSize:.08,bevelThickness:.08})},[])
  useFrame(({camera,clock,pointer},dt)=>{const p=progress.v*9,on=p>4.98&&p<6.95,t=clock.elapsedTime;root.current.visible=on
   outer.current.position.copy(camera.position);outer.current.quaternion.copy(camera.quaternion)
-  const x=ramp(p,5.1,5.7),flick=!still&&((x>0&&x<1)||(p>6.1&&p<6.35))&&Math.random()>.7?.25:1,q=Math.max(.12,x)*flick
+  const x=ramp(p,5.1,5.7),flick=!still&&((x>0&&x<1)||(p>6.1&&p<6.35))?.75+.25*Math.sin(t*14):1,q=Math.max(.12,x)*flick
   lights.current.forEach((l,i)=>l.intensity=on?[14,9,9][i]*(i?q:q+.15):0);if(!on)return
   // look around with the mouse so the cabin reads as a real space
   const w=sway.current;w[0]=THREE.MathUtils.damp(w[0],still?0:pointer.x,3,dt);w[1]=THREE.MathUtils.damp(w[1],still?0:pointer.y,3,dt)

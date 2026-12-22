@@ -1,4 +1,4 @@
-import {createRoot} from 'react-dom/client';import {useEffect,useRef,useState} from 'react';import {Canvas} from '@react-three/fiber'
+import {createRoot} from 'react-dom/client';import {useEffect,useRef,useState} from 'react';import {Canvas} from '@react-three/fiber';import {Preload} from '@react-three/drei'
 import {EffectComposer,Bloom,Noise,Vignette,ChromaticAberration} from '@react-three/postprocessing'
 import gsap from 'gsap';import {ScrollTrigger} from 'gsap/ScrollTrigger';import Lenis from 'lenis'
 import City from './environments/City';import Worlds from './environments/Worlds';import Space from './environments/Galaxies';import Cockpit from './environments/Cockpit';import Finale from './environments/Finale';import Extras from './environments/Extras';import Rig,{progress,focus} from './camera/Rig'
@@ -9,7 +9,7 @@ const still=saved?saved==='1':matchMedia('(prefers-reduced-motion: reduce)').mat
 const f=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)))
 function App(){const lenis=useRef(),coord=useRef(),veil=useRef(),[sel,setSel]=useState(null)
  useEffect(()=>{let tick
-  if(!still){const l=lenis.current=new Lenis();l.on('scroll',ScrollTrigger.update);tick=t=>l.raf(t*1000);gsap.ticker.add(tick)}
+  if(!still){const l=lenis.current=new Lenis();l.on('scroll',ScrollTrigger.update);tick=t=>l.raf(t*1000);gsap.ticker.add(tick);gsap.ticker.lagSmoothing(0)}
   const ctx=gsap.context(()=>{const els=gsap.utils.toArray('section')
    ScrollTrigger.create({start:0,end:'max',onUpdate:()=>{const y=scrollY,t=els.map(e=>e.offsetTop);t.push(document.documentElement.scrollHeight-innerHeight)
      let i=0;while(i<els.length-1&&y>=t[i+1]-2)i++
@@ -32,7 +32,7 @@ function App(){const lenis=useRef(),coord=useRef(),veil=useRef(),[sel,setSel]=us
   <div className="fixed inset-0"><Canvas dpr={[1,low?1.1:1.4]} camera={{fov:58,near:1,far:6000,position:[0,150,90]}}>
    <color attach="background" args={['#0d0720']}/><fogExp2 attach="fog" args={['#2a0b42',.0028]}/>
    <ambientLight intensity={.6} color="#7117ff"/><directionalLight position={[-1,1,1]} intensity={2.5} color="#00e5ff"/><directionalLight position={[1,.3,-1]} intensity={3} color="#ff20c8"/>
-   <City low={low} still={still}/><Worlds low={low} still={still}/><Space low={low} still={still} onPick={pick}/><Cockpit still={still}/><Extras still={still}/><Rig still={still}/>
+   <City low={low} still={still}/><Worlds low={low} still={still}/><Space low={low} still={still} onPick={pick}/><Cockpit still={still}/><Extras still={still}/><Rig still={still}/><Preload all/>
    {!low&&<EffectComposer><ChromaticAberration offset={[.0006,.0004]}/><Noise opacity={.04}/><Vignette darkness={.65}/></EffectComposer>}
   </Canvas></div>
   <Finale/>

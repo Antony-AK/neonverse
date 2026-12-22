@@ -1,4 +1,4 @@
-import {useMemo,useRef} from 'react';import {useFrame} from '@react-three/fiber';import * as THREE from 'three';import {progress} from '../camera/Rig';
+import {Html} from '@react-three/drei';import {useMemo,useRef} from 'react';import {useFrame} from '@react-three/fiber';import * as THREE from 'three';import {progress} from '../camera/Rig';
 const ramp=(x,a,b)=>THREE.MathUtils.smoothstep(x,a,b),n=k=>[...Array(k).keys()]
 const Box=({s,c='#2a1f55',glow,...p})=><mesh {...p}><boxGeometry args={s}/>{glow?<meshBasicMaterial color={c} toneMapped={false}/>:<meshStandardMaterial color={c} metalness={.8} roughness={.3}/>}</mesh>
 const Cyl=({a,c='#3a3470',glow,...p})=><mesh {...p}><cylinderGeometry args={a}/>{glow?<meshBasicMaterial color={c} toneMapped={false} side={2}/>:<meshStandardMaterial color={c} metalness={.85} roughness={.3} side={2}/>}</mesh>
@@ -32,4 +32,13 @@ function Forge({still}){const r=useRef(),N=7000
   for(let j=0;j<N*3;j++)pos[j]=f[i][j]+(f[i+1][j]-f[i][j])*k+Math.sin(j*12.9)*burst+(still?0:Math.sin(clock.elapsedTime*2+j)*.25)
   r.current.geometry.attributes.position.needsUpdate=true})
  return <points ref={r} position={[0,320,-4150]} frustumCulled={false}><bufferGeometry><bufferAttribute attach="attributes-position" args={[pos,3]}/></bufferGeometry><pointsMaterial color={[.6,1.6,2.6]} size={1.3} toneMapped={false}/></points>}
-export default function Extras({still}){return <><Rooftop/><Core/><Ship/><Forge still={still}/></>}
+function Stop({at,p:P,title,text,still,children}){const spin=useRef(),tag=useRef()
+ useFrame((_,d)=>{if(!still)spin.current.rotation.y+=d*.5;if(tag.current)tag.current.style.opacity=ramp(progress.v*9,P-.16,P-.04)*(1-ramp(progress.v*9,P+.16,P+.26))})
+ return <group position={at}><Cyl a={[1,2.5,at[1]+20,8]} position-y={-(at[1]+20)/2-11}/><group ref={spin}>{children}</group>
+  <Html position={[0,-13,0]} center zIndexRange={[5,0]} style={{pointerEvents:'none'}}><div ref={tag} style={{opacity:0,width:220,textAlign:'center',padding:10,background:'#080612d9',border:'1px solid #00e5ff',color:'#fff'}}><b>{title}</b><br/>{text}</div></Html></group>}
+const Stops=({still})=><><Stop at={[-10,45,-280]} p={1.36} still={still} title="The signal globe" text="Interactive 3D websites and web experiences.">
+  <mesh><icosahedronGeometry args={[7,2]}/><meshBasicMaterial color="#00e5ff" wireframe toneMapped={false}/></mesh><mesh><sphereGeometry args={[4,32,20]}/><meshStandardMaterial color="#4214a8" metalness={.9} roughness={.2}/></mesh>
+  {[0,1,2].map(i=><mesh key={i} rotation={[i*1.05,i*.7,0]}><torusGeometry args={[9.5+i,.18,8,64]}/><meshBasicMaterial color="#ff20c8" toneMapped={false}/></mesh>)}</Stop>
+ <Stop at={[10,44,-430]} p={1.74} still={still} title="The data helix" text="Full-stack engineering and AI-powered applications.">
+  {n(20).map(i=>{const g=i*.6,y=i-10,x=Math.cos(g)*6,z=Math.sin(g)*6;return <group key={i} position-y={y}>{[1,-1].map(k=><mesh key={k} position={[x*k,0,z*k]}><sphereGeometry args={[.8,12,8]}/><meshBasicMaterial color={k>0?'#00e5ff':'#ff20c8'} toneMapped={false}/></mesh>)}<Box s={[12,.15,.15]} c="#8a86b8" rotation-y={-g}/></group>})}</Stop></>
+export default function Extras({still}){return <><Stops still={still}/><Rooftop/><Core/><Ship/><Forge still={still}/></>}

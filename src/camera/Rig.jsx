@@ -4,6 +4,8 @@ const pos=V([[0,150,90],[12,48,-90],[0,75,-570],[18,12,-690],[14,28,-770],[0,34,
 const look=V([[0,70,-120],[-8,34,-180],[0,25,-640],[-12,30,-750],[0,28,-860],[0,70,-1000],[0,300,-1060],[0,300,-3000],[0,300,-3100],[0,320,-4150],[0,320,-4150],[-9,320,-4300]])
 const roll=[0,.05,-.1,.1,.25,0,.08,.15,0,0,0,0,0]
 export const progress={v:0},focus={k:0,p:[0,0,0],l:[0,0,0]}
+// two viewing stops between the rooftop and the tech core: [p, camera, target]
+const K=[[1,[12,48,-90],[-8,34,-180]],[1.28,[14,58,-248],[-27,45,-268]],[1.44,[12,57,-256],[-27,45,-270]],[1.67,[-14,28,-392],[-4,44,-439]],[1.82,[-12,30,-400],[-4,44,-439]],[1.98,[0,48,-610],[0,25,-640]]]
 let s=0;const a=new THREE.Vector3(),l=new THREE.Vector3(),fp=new THREE.Vector3(),fl=new THREE.Vector3()
 export default function Rig({still}){
  useFrame(({camera},dt)=>{
@@ -11,9 +13,10 @@ export default function Rig({still}){
   const i=Math.min(10,Math.floor(s*9)),r=still||focus.k>0?0:THREE.MathUtils.lerp(roll[i],roll[i+1],s*9-i)
   const p=s*9,u=Math.min(1,p/11);pos.getPoint(u,a);look.getPoint(u,l)
   // tech core showcase: front, right, rear, left, front
-  const S=THREE.MathUtils.smoothstep,w=still?0:S(p,1.4,1.85)-S(p,2.95,3.4)
-  if(w>0){const g=THREE.MathUtils.clamp((p-1.75)/1.3,0,1)*Math.PI*2 // one unbroken lap
+  const S=THREE.MathUtils.smoothstep,w=still?0:S(p,1.86,1.98)-S(p,2.98,3.4)
+  if(!still&&p>1&&p<1.98){const j=K.findIndex(k=>k[0]>p),A=K[j-1],B=K[j],t=S(p,A[0],B[0]);a.set(...A[1]).lerp(fp.set(...B[1]),t);l.set(...A[2]).lerp(fl.set(...B[2]),t)}
+  if(w>0){const g=THREE.MathUtils.clamp((p-1.98)/1.04,0,1)*Math.PI*2 // one unbroken lap
    a.lerp(fp.set(Math.sin(g)*30,48,-640+Math.cos(g)*30),w);l.lerp(fl.set(0,25,-640),w)}
   if(focus.k>0){a.lerp(fp.set(...focus.p),focus.k);l.lerp(fl.set(...focus.l),focus.k)}
-  camera.position.copy(a);const rr=r+(still?0:S(p,6.68,6.98)*Math.PI*2);camera.up.set(Math.sin(rr),Math.cos(rr),0);camera.lookAt(l)
- });return null}
+  camera.position.copy(a);const rr=r+(still?0:S(p,6.68,6.98)*Math.PI*2);camera.up.set(Math.sin(rr),Math.cos(rr),0);camera.lookAt(l);camera.updateMatrixWorld()
+   },-1);return null} // -1: the camera moves before anything that follows it
