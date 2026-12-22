@@ -15,3 +15,5 @@ nav button{white-space:nowrap;padding:6px 12px;cursor:pointer;font-size:.8rem}na
 .gtitle{pointer-events:auto;cursor:pointer;padding:10px 18px;background:#080612d9;border:1px solid #ff42b9;color:#fff;font-weight:600;letter-spacing:.12em;text-align:center}.gtitle:hover{background:#7117ff}.gtitle small{display:block;font-weight:300;letter-spacing:0;opacity:.8}
 .detail{position:fixed;z-index:4;right:4vw;top:16vh;width:min(420px,90vw);padding:26px;background:#080612ee;border-left:3px solid #00e5ff;max-height:70vh;overflow:auto}
 #core{min-height:340vh}#wormhole{min-height:560vh}#contact{min-height:290vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:64px}#contact .panel{position:relative;z-index:3;top:0;padding:14px;background:#080612cc}#contact h2{font-size:2rem}
+#galaxies .panel{top:56vh;margin:0 auto;padding:10px 16px;text-align:center}#galaxies h2{font-size:1.6rem;margin:0}#galaxies p{margin:6px 0}
+.detail{overflow-y:auto;max-height:calc(100vh - 100px)}

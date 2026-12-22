@@ -9,10 +9,10 @@ function Spin({speed=.1,axis='y',still,children,...p}){const r=useRef();useFrame
 function BlackHole({still}){return <group position={[0,300,-1060]} rotation={[1.25,0,.3]}><mesh><sphereGeometry args={[34,48,32]}/><meshBasicMaterial color="#000" side={2}/></mesh>
  <Spin axis="z" speed={.5} still={still}>{[[40,2,[3,2.2,1.8]],[48,5,P],[58,3,C],[72,1.2,U]].map(([r,t,c])=><mesh key={r} scale-z={.25}><torusGeometry args={[r,t,16,96]}/><Glow c={c}/></mesh>)}</Spin><Sparkles count={120} scale={150} size={10} speed={still?0:1} color="#ff8fe0"/></group>}
 function Time({still}){const g=useRef(),pts=useRef(),gates=useRef([])
- const data=useMemo(()=>{const p=new Float32Array(6000*3),c=new Float32Array(6000*3);for(let i=0;i<6000;i++){const u=i/6000,a=u*38+(i%3)*2.09,r=17+Math.random()*3;p.set([Math.cos(a)*r,Math.sin(a)*r,-u*260],i*3);c.set([[0,1.6,2.2],[2.2,.2,1.6],[1.8,1.2,.3]][i%3],i*3)}return{p,c}},[])
+ const data=useMemo(()=>{const p=new Float32Array(1800*3),c=new Float32Array(1800*3);for(let i=0;i<1800;i++){const u=i/1800,a=u*38+(i%3)*2.09,r=17+Math.random()*3;p.set([Math.cos(a)*r,Math.sin(a)*r,-u*260],i*3);c.set([[0,.9,1.2],[1.2,.15,.9],[1,.7,.2]][i%3],i*3)}return{p,c}},[])
  useFrame((_,d)=>{const p=progress.v*9;g.current.visible=p>3.4&&p<5;if(!still){pts.current.rotation.z+=d*.35;gates.current.forEach((m,i)=>m.rotation.z+=d*(i%2?.5:-.5))}})
- return <group ref={g} position={[0,28,-640]}><points ref={pts}><bufferGeometry><bufferAttribute attach="attributes-position" args={[data.p,3]}/><bufferAttribute attach="attributes-color" args={[data.c,3]}/></bufferGeometry><pointsMaterial vertexColors size={.9} toneMapped={false}/></points>
-  {n(7).map(i=><mesh key={i} ref={e=>gates.current[i]=e} position-z={-i*38} rotation-z={i*.5}><torusGeometry args={[21,.35,6,6]}/><Glow c={i%2?C:P}/></mesh>)}</group>}
+ return <group ref={g} position={[0,28,-640]}><points ref={pts}><bufferGeometry><bufferAttribute attach="attributes-position" args={[data.p,3]}/><bufferAttribute attach="attributes-color" args={[data.c,3]}/></bufferGeometry><pointsMaterial vertexColors size={.6} transparent opacity={.8} toneMapped={false}/></points>
+  {n(4).map(i=><mesh key={i} ref={e=>gates.current[i]=e} position-z={-i*70} rotation-z={i*.5}><torusGeometry args={[21,.18,6,6]}/><Glow c={i%2?C:P}/></mesh>)}</group>}
 export default function Worlds({still,low}){return <>
  <BlackHole still={still}/><Time still={still}/>
  <group position={[-8,24,-180]}><Block s={[26,2,26]}/><Block s={[10,60,10]} position={[0,-31,0]}/>{n(12).map(i=><Block key={i} s={[.3,3,.3]} position={[Math.cos(i*.524)*12,2.5,Math.sin(i*.524)*12]}/>)}<Ring r={12} c={C} position={[0,4,0]} rotation-x={1.571} t={.12}/></group>

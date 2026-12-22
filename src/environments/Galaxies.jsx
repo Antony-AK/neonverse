@@ -13,9 +13,9 @@ function starfield(N){const p=new Float32Array(N*3),k=new Float32Array(N*3),s=ne
  return geo(p,k,s)}
 const tv=`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`
 const tf=`uniform float t;varying vec2 v;float h(float x){return fract(sin(x*91.3)*47453.5);}
-void main(){float c=floor(v.x*140.),sp=.4+h(c)*1.6,d=fract(v.y*8.+h(c+1.)*10.-t*sp*1.5);
-float st=smoothstep(0.,.02,d)*(1.-smoothstep(.1,.5,d)),ln=1.-smoothstep(.2,.5,abs(fract(v.x*140.)-.5));
-vec3 col=mix(vec3(.45,.1,1.),vec3(1.,.75,.35),h(c+7.))*st*ln*2.6+vec3(.1,.02,.22)*(.5+.5*sin(v.y*30.+t))+pow(.5+.5*sin(v.y*60.-t*6.),20.)*vec3(.6,.4,1.);
+void main(){float c=floor(v.x*80.),sp=.4+h(c)*1.6,d=fract(v.y*8.+h(c+1.)*10.-t*sp*.9);
+float st=smoothstep(0.,.02,d)*(1.-smoothstep(.1,.5,d)),ln=1.-smoothstep(.2,.5,abs(fract(v.x*80.)-.5));
+vec3 col=mix(vec3(.45,.1,1.),vec3(1.,.75,.35),h(c+7.))*st*ln*1.4*step(.35,h(c+3.))+vec3(.05,.01,.11)*(.5+.5*sin(v.y*30.+t))+pow(.5+.5*sin(v.y*60.-t*4.),20.)*vec3(.3,.2,.5);
 gl_FragColor=vec4(col,1.);}`
 export default function Space({low,still,onPick}){const g=useRef(),pts=useRef([]),[show,set]=useState(false)
  const sm=useMemo(()=>pm(.6),[]),gm=useMemo(()=>pm(.12),[]),stars=useMemo(()=>starfield(low?800:2500),[low])

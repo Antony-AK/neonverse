@@ -4,10 +4,10 @@ const Box=({s,c='#2a1f55',glow,...p})=><mesh {...p}><boxGeometry args={s}/>{glow
 const Cyl=({a,c='#3a3470',glow,...p})=><mesh {...p}><cylinderGeometry args={a}/>{glow?<meshBasicMaterial color={c} toneMapped={false} side={2}/>:<meshStandardMaterial color={c} metalness={.85} roughness={.3} side={2}/>}</mesh>
 // spacecraft: arrives, lands, opens its rear hatch; the camera flies in through the open stern
 function Ship(){const g=useRef(),hatch=useRef(),legs=useRef(),ramp_=useRef()
- useFrame(({camera})=>{const p=progress.v*9,ext=p>6.35&&p<6.65,a=ramp(p,3.3,4.3),o=ramp(p,4.3,4.75);g.current.visible=(p>3.2&&p<4.98)||ext
-  g.current.scale.setScalar(ext?.55:1);g.current.rotation.set(0,0,0)
+ useFrame(({camera})=>{const p=progress.v*9,ext=p>=6.95&&p<7.35,a=ramp(p,3.3,4.3),o=ramp(p,4.3,4.75);g.current.visible=(p>3.2&&p<4.98)||ext
+  g.current.scale.setScalar(1);g.current.rotation.set(0,0,0)
   g.current.position.set((1-a)*45,32+(1-a)*60,-912-(1-a)*120);g.current.rotation.z=(1-a)*.3
-  if(ext){const k=(p-6.35)/.3;g.current.position.set((k-.5)*30,-6,-75-k*25).applyMatrix4(camera.matrixWorld);g.current.quaternion.copy(camera.quaternion);g.current.rotateY(.6-k*1.2);g.current.rotateZ((k-.5)*.8)}
+  if(ext){const k=(p-6.95)/.4;g.current.position.set(-4+k*55,-2+k*22,-48-k*k*260).applyMatrix4(camera.matrixWorld);g.current.quaternion.copy(camera.quaternion);g.current.rotateY(-k*.9);g.current.rotateZ(-k*.4);g.current.scale.setScalar(.75*(1-k*k*.9))} // ship flies off
   hatch.current.rotation.x=o*1.9;legs.current.scale.y=ramp(p,3.9,4.25)+.01;ramp_.current.scale.z=o+.01})
  return <group ref={g}><pointLight position={[10,16,34]} intensity={2500} distance={110} color="#cfd8ff"/>
   <Cyl a={[7,8,30,10,1,true]} rotation-x={Math.PI/2}/><mesh rotation-x={-Math.PI/2} position-z={-23}><coneGeometry args={[7,16,10]}/><meshStandardMaterial color="#4a4488" metalness={.9} roughness={.25}/></mesh>
