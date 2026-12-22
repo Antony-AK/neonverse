@@ -35,7 +35,7 @@ function Forge({still}){const r=useRef(),N=7000
 function Stop({at,p:P,title,text,still,children}){const spin=useRef(),tag=useRef()
  useFrame((_,d)=>{if(!still)spin.current.rotation.y+=d*.5;if(tag.current)tag.current.style.opacity=ramp(progress.v*9,P-.16,P-.04)*(1-ramp(progress.v*9,P+.16,P+.26))})
  return <group position={at}><Cyl a={[1,2.5,at[1]+20,8]} position-y={-(at[1]+20)/2-11}/><group ref={spin}>{children}</group>
-  <Html position={[0,-13,0]} center zIndexRange={[5,0]} style={{pointerEvents:'none'}}><div ref={tag} style={{opacity:0,width:220,textAlign:'center',padding:10,background:'#080612d9',border:'1px solid #00e5ff',color:'#fff'}}><b>{title}</b><br/>{text}</div></Html></group>}
+  <Html position={[0,P<1.5?12.5:-13,0]} center zIndexRange={[5,0]} style={{pointerEvents:'none'}}><div ref={tag} style={{opacity:0,width:220,textAlign:'center',padding:10,background:'#080612d9',border:'1px solid #00e5ff',color:'#fff'}}><b>{title}</b><br/>{text}</div></Html></group>}
 const Stops=({still})=><><Stop at={[-10,45,-280]} p={1.36} still={still} title="The signal globe" text="Interactive 3D websites and web experiences.">
   <mesh><icosahedronGeometry args={[7,2]}/><meshBasicMaterial color="#00e5ff" wireframe toneMapped={false}/></mesh><mesh><sphereGeometry args={[4,32,20]}/><meshStandardMaterial color="#4214a8" metalness={.9} roughness={.2}/></mesh>
   {[0,1,2].map(i=><mesh key={i} rotation={[i*1.05,i*.7,0]}><torusGeometry args={[9.5+i,.18,8,64]}/><meshBasicMaterial color="#ff20c8" toneMapped={false}/></mesh>)}</Stop>
