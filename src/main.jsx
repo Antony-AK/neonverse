@@ -46,7 +46,7 @@ function App(){const lenis=useRef(),coord=useRef(),veil=useRef(),[sel,setSel]=us
    {i===0&&<button className="cta" onClick={()=>go('about')}>Enter the multiverse</button>}
    {s.id==='galaxies'&&projects.map(p=><button key={p.id} className="cta" onClick={()=>pick(p)}>{p.name}</button>)}
    {s.id==='contact'&&<>{links.email&&<a href={`mailto:${links.email}?subject=Portfolio inquiry`}>Send a portfolio inquiry</a>}{links.github&&<a href={links.github}>GitHub</a>}{links.linkedin&&<a href={links.linkedin}>LinkedIn</a>}{!links.email&&<p>Email, GitHub and LinkedIn: to be added.</p>}<button className="cta" onClick={()=>go('arrival')}>Return to the beginning</button></>}
-  </div></section>)}<div style={{height:'120vh'}}/></main></>}
+  </div></section>)}</main></>}
 const root=document.getElementById('root')
 if(document.createElement('canvas').getContext('webgl2'))createRoot(root).render(<App/>)
 else root.innerHTML='<p style="padding:32px">This portfolio needs WebGL 2. Turn on hardware acceleration in your browser settings, or try another browser.</p>'
