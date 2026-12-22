@@ -1,7 +1,7 @@
 import {createRoot} from 'react-dom/client';import {useEffect,useRef,useState} from 'react';import {Canvas} from '@react-three/fiber'
 import {EffectComposer,Bloom,Noise,Vignette,ChromaticAberration} from '@react-three/postprocessing'
 import gsap from 'gsap';import {ScrollTrigger} from 'gsap/ScrollTrigger';import Lenis from 'lenis'
-import City from './environments/City';import Worlds from './environments/Worlds';import Space from './environments/Galaxies';import Cockpit from './environments/Cockpit';import Extras from './environments/Extras';import Rig,{progress,focus} from './camera/Rig'
+import City from './environments/City';import Worlds from './environments/Worlds';import Space from './environments/Galaxies';import Cockpit from './environments/Cockpit';import Finale from './environments/Finale';import Extras from './environments/Extras';import Rig,{progress,focus} from './camera/Rig'
 import {scenes,projects,links} from './data/content';import './styles/index.css'
 gsap.registerPlugin(ScrollTrigger)
 const saved=(()=>{try{return localStorage.getItem('still')}catch{return null}})()
@@ -14,7 +14,7 @@ function App(){const lenis=useRef(),coord=useRef(),veil=useRef(),[sel,setSel]=us
    ScrollTrigger.create({start:0,end:'max',onUpdate:()=>{const y=scrollY,t=els.map(e=>e.offsetTop);t.push(document.documentElement.scrollHeight-innerHeight)
      let i=0;while(i<els.length-1&&y>t[i+1])i++
      progress.v=(i+f(y,t[i],t[i+1]))/9;const p=progress.v*9
-     veil.current.style.opacity=f(p,7.8,7.95)-f(p,7.95,8.1)  // black cut into and out of the ship
+     veil.current.style.opacity=f(p,6.3,6.35)-f(p,6.35,6.45)+f(p,6.6,6.65)-f(p,6.65,6.75)+f(p,7.8,7.95)-f(p,7.95,8.1)  // black cut into and out of the ship
      coord.current.textContent=`SECTOR ${String(i+1).padStart(2,'0')} / ${scenes[i].nav.toUpperCase()}`}})
    if(!still)els.slice(1).forEach(e=>gsap.from(e.querySelector('.panel'),{clipPath:'inset(0 100% 0 0)',x:-40,scrollTrigger:{trigger:e,start:'top 65%',end:'top 15%',scrub:true}}))})
   return()=>{ctx.revert();if(tick)gsap.ticker.remove(tick);lenis.current?.destroy()}},[])
@@ -32,9 +32,10 @@ function App(){const lenis=useRef(),coord=useRef(),veil=useRef(),[sel,setSel]=us
   <div className="fixed inset-0"><Canvas dpr={[1,low?1.25:1.75]} camera={{fov:58,near:1,far:6000,position:[0,150,90]}}>
    <color attach="background" args={['#0d0720']}/><fogExp2 attach="fog" args={['#2a0b42',.0028]}/>
    <ambientLight intensity={.6} color="#7117ff"/><directionalLight position={[-1,1,1]} intensity={2.5} color="#00e5ff"/><directionalLight position={[1,.3,-1]} intensity={3} color="#ff20c8"/>
-   <City low={low} still={still}/><Worlds low={low} still={still}/><Space low={low} still={still} onPick={pick}/><Cockpit still={still}/><Extras/><Rig still={still}/>
+   <City low={low} still={still}/><Worlds low={low} still={still}/><Space low={low} still={still} onPick={pick}/><Cockpit still={still}/><Extras still={still}/><Rig still={still}/>
    {!low&&<EffectComposer><ChromaticAberration offset={[.0006,.0004]}/><Noise opacity={.04}/><Vignette darkness={.65}/></EffectComposer>}
   </Canvas></div>
+  <Finale/>
   <div ref={veil} style={{position:'fixed',inset:0,background:'radial-gradient(#fff,#7117ff 45%,#4214a8)',opacity:0,pointerEvents:'none',zIndex:3}}/>
   <nav aria-label="Scenes">{scenes.map(s=><button key={s.id} onClick={()=>go(s.id)}>{s.nav}</button>)}<button onClick={sound}>Sound</button><button onClick={toggle} aria-pressed={still}>{still?'Turn motion on':'Reduce motion'}</button></nav>
   <div ref={coord} className="coord">SECTOR 01 / ARRIVAL</div>

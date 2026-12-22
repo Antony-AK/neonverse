@@ -9,10 +9,10 @@ export const scenes=[
 {id:'about',nav:'About',title:'The rooftop',text:'I am Antony, a creative developer passionate about immersive digital experiences, interactive 3D environments, animation and modern web technologies.',list:['Philosophy: a website can be a place, not just a page.']},
 {id:'core',nav:'Tech core',title:'Technology core',list:['Frontend: React, Next.js, JavaScript, Tailwind CSS','3D and motion: Three.js, React Three Fiber, GSAP, Lenis','Backend: Node.js, Express, MongoDB, FastAPI','AI and development: Python, AI/ML, Docker, Git']},
 {id:'craft',nav:'Capabilities',title:'What I build',list:['Creative development','Interactive web experiences','Full-stack engineering','3D visualization','Motion design','AI-powered applications']},
-{id:'time',nav:'Time shift',title:'Temporal transit',text:'Traffic slows, stops and runs backwards. Ghosts of other timelines surface around you.'},
+{id:'time',nav:'Light stream',title:'The light stream',text:'Ride the current of light to the launch point.'},
 {id:'ship',nav:'Boarding',title:'Boarding',text:'Systems cold. Power returns. Engines spin up.'},
 {id:'wormhole',nav:'Black hole',title:'Into the black hole',text:'Hold on. The city is behind us.'},
 {id:'galaxies',nav:'Projects',title:'Project galaxies',text:'Every galaxy is a project. Select one to fly into it.'},
-{id:'network',nav:'Network',title:'The dimensional network',text:'Every project connects to the next.'},
-{id:'station',nav:'Station',title:'Transmission station',text:'Currently learning generative AI. Open to collaboration.'},
+{id:'forge',nav:'Forge',title:'The particle forge',text:'Scroll and watch the dust take shape.'},
+{id:'ideas',nav:'Ideas',title:'From particles to product',text:'Currently learning generative AI. Open to collaboration.'},
 {id:'contact',nav:'Contact',title:"LET'S BUILD SOMETHING THAT DOESN'T EXIST YET."}]

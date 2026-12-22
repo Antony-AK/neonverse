@@ -2,7 +2,7 @@ import {useMemo,useRef,useLayoutEffect} from 'react';import {useFrame} from '@re
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 export const clock={t:0}
 let seed=7;const rnd=(a=1,b=0)=>{seed=(seed*16807)%2147483647;return b+(seed/2147483647)*(a-b)}
-const vert=`varying vec3 w,n;void main(){vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(instanceMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}`
+const vert=`attribute float gz;varying vec3 w,n;void main(){vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);float g=clamp((330.-(cameraPosition.z-gz))/240.,0.,1.);if(gz<9e4)p.y=-30.+(p.y+30.)*max(g*g*(3.-2.*g),.04);w=p.xyz;n=normalize(mat3(instanceMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}`
 const frag=`varying vec3 w,n;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}
 void main(){float a=cameraPosition.z-w.z,lim=-30.+(1.-smoothstep(300.,820.,a))*520.;if(w.y>lim)discard;float edge=(1.-smoothstep(0.,3.,lim-w.y))*step(lim,480.);float u=dot(w.xz,normalize(vec2(-n.z,n.x)+.0001));vec2 g=vec2(u/1.3,w.y/1.8),c=floor(g),f=fract(g);
 float win=step(.18,f.x)*step(f.x,.82)*step(.3,f.y)*step(f.y,.75)*(1.-step(.5,abs(n.y)));float r=h(c+floor(w.xz/17.));
@@ -12,11 +12,12 @@ vec3 col=glass+win*step(.68,r)*lit*(.45+r*.7)+step(.93,fract(w.y/14.))*vec3(.05,
 col+=edge*vec3(.1,1.6,2.2)*(.6+.4*sin(w.x*3.+w.z));float d=length(cameraPosition-w);vec3 fog=mix(vec3(.2,.025,.24),vec3(.03,.02,.09),smoothstep(0.,110.,w.y));
 gl_FragColor=vec4(mix(col,fog,1.-exp(-d*d*.000009)),1.);}`
 function Inst({items,geo,mat}){const r=useRef()
- useLayoutEffect(()=>{const o=new THREE.Object3D();items.forEach(([x,y,z,a,b,c,q],i)=>{o.rotation.set(0,q||0,0);o.position.set(x,y,z);o.scale.set(a,b,c);o.updateMatrix();r.current.setMatrixAt(i,o.matrix)});r.current.instanceMatrix.needsUpdate=true},[items])
+ useLayoutEffect(()=>{const o=new THREE.Object3D();items.forEach(([x,y,z,a,b,c,q],i)=>{o.rotation.set(0,q||0,0);o.position.set(x,y,z);o.scale.set(a,b,c);o.updateMatrix();r.current.setMatrixAt(i,o.matrix)});r.current.instanceMatrix.needsUpdate=true;r.current.geometry.setAttribute('gz',new THREE.InstancedBufferAttribute(Float32Array.from(items,e=>e[7]??1e5),1))},[items])
  return <instancedMesh ref={r} args={[null,null,items.length]} frustumCulled={false}>{geo}<primitive object={mat} attach="material"/></instancedMesh>}
 function build(count){seed=7;const box=[],oct=[],pink=[],cyan=[],bb=[]
  for(let k=0;k<count;k++){const side=k%2?1:-1,near=k<count*.4
   const x=side*(near?rnd(75,38):rnd(260,80)),z=rnd(160,-1050),w=rnd(20,9),d=rnd(20,9),shape=rnd()>.7?oct:box
+  const A=[box,oct,pink,cyan],L=A.map(a=>a.length)
   let y=-30,H=rnd(near?120:90,35),s=1
   if(near&&k%4===0)bb.push([x-side*(w/2+.15),-30+H*.35,z,side>0?-Q:Q,d*.8,rnd(10,6),k%8===0?1:0])
   for(let t=0,T=2+Math.floor(rnd(3));t<T;t++){const h=(t?H/T:H*.7)
@@ -25,6 +26,7 @@ function build(count){seed=7;const box=[],oct=[],pink=[],cyan=[],bb=[]
   box.push([x+2,y+1,z,3,2,4],[x-2,y+.8,z+1,2,1.6,2],[x,y+7,z,.25,14,.25])
   pink.push([x,y+14,z,.7,.7,.7])
   if(rnd()>.6)(rnd()>.5?pink:cyan).push([x-side*(w/2+.3),H*.3,z,.3,rnd(30,10),rnd(1,.4)])
+  if((k%4===1||k%4===2)&&Math.abs(x)<150)A.forEach((a,j)=>a.slice(L[j]).forEach(e=>e[7]=z)) // these rise as you approach
  }
  for(let z=40;z>-900;z-=130){const y=rnd(14,-4);box.push([0,y,z-60,90,1.4,5]);cyan.push([0,y+1,z-57.4,90,.15,.15],[0,y+1,z-62.6,90,.15,.15])
   for(const x of[-30,30])box.push([x,(y-30)/2,z-60,2,y+30,2])}
