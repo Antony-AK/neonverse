@@ -9,10 +9,11 @@ export default function Cockpit({still}){const root=useRef()
  const hex=[[-1.9,.4],[-1.2,1.6],[1.2,1.6],[1.9,.4],[1.2,-.8],[-1.2,-.8]].map(p=>new THREE.Vector2(...p))
  const wall=useMemo(()=>{const s=new THREE.Shape([[-5,-1.8],[5,-1.8],[5,2.6],[-5,2.6]].map(p=>new THREE.Vector2(...p)));s.holes.push(new THREE.Path(hex));return new THREE.ShapeGeometry(s)},[])
  const wall2=useMemo(()=>new THREE.ShapeGeometry(new THREE.Shape(hex)),[])
- useFrame(({camera,clock})=>{const p=progress.v*9,on=p>4.9&&p<7.95;root.current.visible=on;if(!on)return
+ useFrame(({camera,clock})=>{const p=progress.v*9,on=p>4.98&&p<7.95;root.current.visible=on;if(!on)return
   root.current.position.copy(camera.position);root.current.quaternion.copy(camera.quaternion)
   const pw=ramp(p,5.15,5.7),x=pw*(pw<1&&!still?1-Math.random()*.5*(1-pw):1),q=Math.max(.14,x)  // faint emergency light, then stutter on
-  m.cy.color.setRGB(0,1.5*q,2.2*q);m.am.color.setRGB(2*Math.max(.45,q),.9*Math.max(.45,q),.2*q);m.scr.color.setScalar(1.2*q)
+  const z=!still&&p>6.1&&p<6.7&&Math.random()>.75?.25:1  // gravitational power instability
+  m.cy.color.setRGB(0,1.5*q*z,2.2*q*z);m.am.color.setRGB(2*Math.max(.45,q),.9*Math.max(.45,q),.2*q);m.scr.color.setScalar(1.2*q)
   m.dark.color.setRGB(.004*q,.006*q,.012*q);m.seat.color.setRGB(.015*q,.025*q,.05*q);m.panel.color.setRGB(.01*q,.02*q,.04*q)
   m.shut.opacity=1-ramp(p,5.85,6.25)})
  return <group ref={root} visible={false}>

@@ -22,7 +22,7 @@ export default function Space({low,still,onPick}){const g=useRef(),pts=useRef([]
  const gal=useMemo(()=>projects.map(p=>galaxy(low?3500:9000,90,new THREE.Color(...p.c))),[low])
  const tm=useMemo(()=>new THREE.ShaderMaterial({vertexShader:tv,fragmentShader:tf,uniforms:{t:T},side:THREE.BackSide}),[])
  useFrame(({clock},dt)=>{const p=progress.v*9;g.current.visible=p>5.6;if(!still){T.value=clock.elapsedTime;pts.current.forEach(o=>o&&(o.rotation.y+=dt*.03))}
-  if((p>6.9)!==show)set(p>6.9)})
+  const on=p>6.9&&p<8.9;if(on!==show)set(on)})
  return <group ref={g} visible={false}>
   <mesh position={[0,300,-1760]} rotation-x={Math.PI/2} material={tm}><cylinderGeometry args={[38,38,1400,64,1,true]}/></mesh>
   <points geometry={stars} material={sm}/>
