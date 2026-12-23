@@ -7,7 +7,7 @@ function art(g){g.fillStyle='#0c0820';g.fillRect(0,0,900,900);const poly=(p,f,s)
  poly([[450,560],[520,660],[450,750],[380,660]],'#261d52','#ff20c8')}
 export default function Finale(){const ref=useRef()
  useEffect(()=>{const c=ref.current,g=c.getContext('2d'),S=14;let cells=[],W,H,id,px=-999,py=-999
-  const mask=load('mask.jpg',art),face=load('portrait.jpg',x=>{x.fillStyle='#24184d';x.fillRect(0,0,900,900);x.fillStyle='#fff';x.textAlign='center';x.font='bold 40px sans-serif';x.fillText('Add public/portrait.jpg',450,460)})
+  const mask=load('mask.jpg',art),face=load('portrait.jpg',x=>{x.fillStyle='#24184d';x.fillRect(0,0,900,900);x.fillStyle='#fff';x.textAlign='center';x.font='bold 34px sans-serif';x.fillText('',450,430);x.fillText('NeonVerse',450,475)})
   const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;const k=Math.max(W,H),ox=(W-k)/2,oy=(H-k)/2;cells=[];for(let y=0;y<H;y+=S)for(let x=0;x<W;x+=S)cells.push({x,y,sx:(x-ox)*900/k,sy:(y-oy)*900/k,s:S*900/k,dx:0,dy:0,r:Math.random()-.5})}
   const move=e=>{const t=e.touches?.[0]||e;px=t.clientX;py=t.clientY}
   const draw=()=>{id=requestAnimationFrame(draw);const p=progress.v*9,a=Math.min(1,Math.max(0,(p-10.1)/.3));c.style.opacity=a;if(!a)return

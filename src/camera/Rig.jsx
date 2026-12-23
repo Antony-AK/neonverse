@@ -17,6 +17,9 @@ export default function Rig({still}){
   if(!still&&p>1&&p<1.98){const j=K.findIndex(k=>k[0]>p),A=K[j-1],B=K[j],t=S(p,A[0],B[0]);a.set(...A[1]).lerp(fp.set(...B[1]),t);l.set(...A[2]).lerp(fl.set(...B[2]),t)}
   if(w>0){const g=THREE.MathUtils.clamp((p-1.98)/1.04,0,1)*Math.PI*2 // one unbroken lap
    a.lerp(fp.set(Math.sin(g)*30,48,-640+Math.cos(g)*30),w);l.lerp(fl.set(0,25,-640),w)}
-  if(focus.k>0){a.lerp(fp.set(...focus.p),focus.k);l.lerp(fl.set(...focus.l),focus.k)}
+  if(focus.k>0){fl.set(...focus.l);fp.set(...focus.p).sub(fl).multiplyScalar(1+.7*THREE.MathUtils.clamp((1.25-camera.aspect)/.8,0,1)).add(fl);a.lerp(fp,focus.k);l.lerp(fl,focus.k)}
+  const pt=THREE.MathUtils.clamp((1.25-camera.aspect)/.8,0,1)   // 0 on landscape, 1 on tall phones
+  const fv=58+22*pt;if(Math.abs(camera.fov-fv)>.01){camera.fov=fv;camera.updateProjectionMatrix()}
+  const wd=1-S(p,4.7,4.98)+S(p,6.95,7.2);if(pt>0&&wd>0)a.sub(l).multiplyScalar(1+.4*pt*wd).add(l)
   camera.position.copy(a);const rr=r+(still?0:S(p,6.68,6.98)*Math.PI*2);camera.up.set(Math.sin(rr),Math.cos(rr),0);camera.lookAt(l);camera.updateMatrixWorld()
    },-1);return null} // -1: the camera moves before anything that follows it

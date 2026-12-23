@@ -5,7 +5,7 @@ import City from './environments/City';import Worlds from './environments/Worlds
 import {scenes,projects,links} from './data/content';import './styles/index.css'
 gsap.registerPlugin(ScrollTrigger)
 const saved=(()=>{try{return localStorage.getItem('still')}catch{return null}})()
-const still=saved?saved==='1':matchMedia('(prefers-reduced-motion: reduce)').matches,low=matchMedia('(max-width: 800px)').matches
+const still=saved?saved==='1':matchMedia('(prefers-reduced-motion: reduce)').matches,low=matchMedia('(max-width: 800px), (pointer: coarse) and (max-width: 1100px)').matches
 const f=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)))
 function App(){const lenis=useRef(),coord=useRef(),veil=useRef(),[sel,setSel]=useState(null)
  useEffect(()=>{let tick
@@ -20,8 +20,8 @@ function App(){const lenis=useRef(),coord=useRef(),veil=useRef(),[sel,setSel]=us
   return()=>{ctx.revert();if(tick)gsap.ticker.remove(tick);lenis.current?.destroy()}},[])
  const move=id=>{const e=document.getElementById(id);if(e)lenis.current?lenis.current.scrollTo(e):e.scrollIntoView()}
  const go=id=>{history.pushState(null,'','#'+id);move(id)}
- const pick=p=>{focus.p=[p.pos[0],p.pos[1]+95,p.pos[2]+170];focus.l=p.pos;setSel(p);lenis.current?.stop();document.documentElement.style.overflow='hidden';gsap.to(focus,{k:1,duration:still?.01:2.4,ease:'power3.inOut'})}
- const close=()=>{setSel(null);gsap.to(focus,{k:0,duration:still?.01:1.6,ease:'power3.inOut',onComplete:()=>{lenis.current?.start();document.documentElement.style.overflow=''}})}
+ const pick=p=>{focus.p=[p.pos[0],p.pos[1]+95,p.pos[2]+170];focus.l=p.pos;setSel(p);lenis.current?.stop();document.documentElement.style.overflow='hidden';document.documentElement.classList.add('focus');gsap.to(focus,{k:1,duration:still?.01:2.4,ease:'power3.inOut'})}
+ const close=()=>{setSel(null);document.documentElement.classList.remove('focus');gsap.to(focus,{k:0,duration:still?.01:1.6,ease:'power3.inOut',onComplete:()=>{lenis.current?.start();document.documentElement.style.overflow=''}})}
  useEffect(()=>{const hash=()=>move(location.hash.slice(1)||'arrival')
   const key=e=>{if(e.key==='Escape'&&focus.k>0)return close();const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d||focus.k>0||e.altKey||e.metaKey)return;const a=[...document.querySelectorAll('section')];const i=a.findLastIndex(s=>s.offsetTop<=scrollY+5),s=a[i+d];if(s)go(s.id)}
   if(location.hash)setTimeout(hash,100);addEventListener('popstate',hash);addEventListener('keydown',key)
